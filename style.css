@@ -1,0 +1,390 @@
+/* 	
+  おすすめ設定①リセットCSS
+  参考記事：https://coliss.com/articles/build-websites/operation/css/css-reset-for-modern-browser.html
+*/
+
+*{
+	margin: 0;
+	padding: 0;
+	text-decoration: none;
+	font-size: 16px;
+	font-weight: 300;
+	border: none;
+	background: none;
+	outline: none;
+	box-sizing: border-box;
+	vertical-align: top;
+	list-style: none;
+}
+
+/*
+  おすすめ設定②box-sizingの指定
+  参考記事：https://techacademy.jp/magazine/8571
+*/
+
+*{
+	box-sizing: border-box;
+}
+
+
+
+/* ここから記述してください */
+
+body{
+	text-align: center;
+	font-family: HiraginoSans-W6;
+	font-weight: 600;
+	color: #172C41;
+}
+
+button{
+	font-family: HiraginoSans-W6;
+	font-weight: 600;
+	font-size: 20px;
+	color: #fff;
+
+	background-color: #59A4F0;
+	width: 260px;
+	height: 48px;
+	border-radius: 9999px;
+}
+
+h1{
+	font-size: 40px;
+	color: #fff;
+	text-align: left;
+}
+
+
+
+/* ヘッダー_全サイズ共通 */
+.header{
+	height: 80px;
+	padding: 16px 32px;
+	/* 左右の端に揃える */
+	display: flex;
+	justify-content: space-between;
+}
+.header-list{
+	display: flex;
+}
+.header-list-text{
+	width: 120px;
+
+	font-family: HiraginoSans-W3;
+	font-size: 20px;
+	font-weight: 300;
+	/* 上下左右をセンターに揃える */
+	display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.button-header-inquiry{
+	width: 160px;
+}
+
+/* ヘッダー_スマホ版 */
+@media screen and (max-width: 1023px) {
+	.header{
+		padding: 16px;
+	}
+	/* ヘッダーの文字を消す */
+	.header-list{
+    	display: none;
+  	}
+}
+
+
+
+/* TOP_全サイズ共通 */
+.top{
+	background-color: #59A4F0;
+	padding-left: 144px;
+	padding-right: 200px;
+	height: 512px;
+
+	padding-top: 150px;
+	display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.top-tablet{
+	display: flex;
+	position: relative;
+	justify-content: space-between;
+}
+.top-tablet-buttons{
+	display: flex;
+	gap: 20px;
+	margin-top: 82px;
+}
+.top-tablet-button-trial{
+	color: #59A4F0;
+	background-color: #fff;
+}
+.top-tablet-button-inquiry{
+	border:2px solid #fff;
+	background-color: transparent;
+}
+.top-tablet-img{
+	width: 400px;
+	height: 328px;
+}
+
+@media screen and (max-width: 1340px) {
+	.top-tablet-buttons{
+		flex-direction: column;
+		}
+	h1{
+		margin-bottom: 60px;
+	}
+}
+/* h1をPCだけ改行しない */
+@media screen and (min-width: 1024px) {
+	.br-sp{
+		display: none;
+	}
+	.top{
+		position: relative;
+
+		padding-left: 144px;
+		padding-right: 200px;
+	}
+	.top h1 {
+		position: absolute;
+		top: 150px;
+		left: 144px;
+	}
+	.top-tablet {
+		position: absolute;
+		bottom: 0;
+		left: 144px;
+		right: 200px;
+
+		display: flex;
+		justify-content: space-between;
+	}
+}
+
+/* TOP_スマホ版 */
+@media screen and (max-width: 1023px) {
+  	h1{
+		font-size: 32px;
+		text-align: center;
+  	}
+	.top{
+		padding: 40px 55px 0 55px;
+	}
+	.top-tablet{
+		/* ボタン群とタブレットのflexを縦に並べる */
+		flex-direction: column;
+		align-items: center;
+	}
+	.top-tablet-buttons{
+		align-items: center;
+		/* ボタンのflexを縦に並べる */
+		flex-direction: column;
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 10;
+		margin-top: 132px;
+		
+	}
+	.top-tablet-img{
+		width: 390px;
+		height: 312px;
+	}
+}
+@media screen and (max-width: 428px) {
+	.top-tablet-img{
+		width: 95%;
+	}
+}
+
+/* ジャストシステムの特長_全サイズ共通 */
+
+.feature{/* ジャストシステムの特長のセクション */
+	padding-top: 40px;
+	padding-bottom: 60px;
+	gap: 48px;
+	align-items: center;
+}
+.feature-list{/* 3つの特徴 */
+	display: flex;
+	justify-content: center;
+	/* 特長の枠同士の隙間 */
+	gap: 30px;
+	margin-top: 48px;
+}
+.feature-list-small{
+	/* 白カラムのサイズ・角丸 */
+	width: 300px;
+	height: 300px;
+	border-radius: 10px;
+	/* 特長の枠のドロップシャドウ */
+	box-shadow: 0 2px 10px 5px rgba(89,164,240,0.20);
+
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	justify-content: space-between;
+
+	padding-top: 20px;
+	padding-bottom: 36px;
+}
+.feature-list-small-img{
+	/* 特長の枠内の画像サイズ */
+	width: 200px;
+	height: 200px;
+}
+h2{
+	font-size: 32px;
+}
+.feature-list-small h3 {
+    margin-bottom: 0;
+	line-height: 24px;
+	font-size: 20px;
+}
+h3 .hide-text {
+    font-size: inherit;
+}
+
+
+/* ジャストシステムの特長_スマホ版 */
+@media screen and (max-width: 1023px) {
+  	.feature{
+		padding-bottom: 40px;
+	}
+	.feature-list{
+		/* 縦に中央に並べる */
+		flex-direction: column;
+		align-items: center;
+	}
+	.feature-list-small{
+		padding-bottom: 50px;
+	}
+	.hide-text{
+		display: none;
+	}
+}
+
+
+/* 各特長の詳細_サイズ共通 */
+.large{/* 各特長の詳細 */
+	padding-bottom: 40px;
+}
+.card-gray{/* 背景を一部グレーにする */
+	background-color: #FBFBFB;
+}
+.large-child{
+	display: flex;
+	/* flexを縦に並べる */
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+.large-child-1{
+	gap: 50px;
+}
+.large-child-2{
+	gap: 77px;
+}
+.large-child-3{
+	gap: 28px;
+}
+.large-child-img{/* イメージ画像 */
+	width: 400px;
+	height: 400px;
+}
+
+
+/* 各特長の詳細_PC版 */
+@media screen and (min-width: 1024px) {
+	.large{/* 各特長の詳細 */
+		padding: 0 240px;
+		display: flex;
+	}
+	.card-gray{
+		/* 交互に表示する */
+		display: flex;
+		flex-direction: row-reverse;
+	}
+	.large-child{
+		width: 50%;
+	}
+	.large-child-1{
+		gap: 71px;
+	}
+	.large-child-2{
+		gap: 15px;
+	}
+	.large-child-3{
+		gap: 30px;
+	}
+}
+
+@media screen and (max-width: 428px) {
+	.large-child-img{
+		width: 95%;
+	}
+}
+
+/* フッター_サイズ共通 */
+.footer{
+	background-color: #172C41;
+	font-family: HiraginoSans-W3;
+	font-size: 20px;
+	font-weight: 300;
+	color: #FFFFFF;
+
+	padding: 30px 50px;
+}
+.company-summary{
+	margin-bottom: 23px;
+}
+.about-copy-write{
+	margin-bottom: 15px;
+}
+.privacy-security{
+	margin-bottom: 40px;
+}
+.footer-logo{
+	width: 100px;
+	height: 50px;
+}
+
+/* フッター_PC版 */
+@media screen and (min-width: 1024px) {
+	.footer{
+		/* 左右に揃える */
+		display: flex;
+		justify-content: space-between;
+		height: 80px;
+		padding: 0;
+	}
+	.footer-text{
+		/* 横並びにした時上下をセンターに揃える */
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 50px;
+		margin-left: 50px;
+	}
+
+	.company-summary{
+		margin-bottom: 0;
+	}
+	.about-copy-write{
+		margin-bottom: 0;
+	}
+	.privacy-security{
+		margin-bottom: 0;
+	}
+
+	.footer-logo{
+		margin: 15px 24px;
+	}
+}
+
+
